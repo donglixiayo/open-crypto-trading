@@ -1,0 +1,46 @@
+=== .gitignore Verification ===
+Timestamp: 2026-03-27
+
+1. .gitignore Content Verification
+   File: /Users/hanxiangyu/projects/testProj/.gitignore
+   
+   Required Entries Check:
+   ✓ target/ - PRESENT (line 27)
+   ✓ *.db - PRESENT (line 64)
+   ✓ .env - PRESENT (line 63)
+   ✓ .DS_Store - PRESENT (line 61)
+   ✓ *.iml - PRESENT (line 41)
+   ✓ .idea/ - PRESENT (line 39)
+   ✓ *.class - PRESENT (line 2)
+   ✓ data/ - PRESENT (line 72)
+
+   Status: ✓ PASS - All required entries present
+
+2. Git Status Verification
+   Command: git status
+   Output: target/ directory NOT listed in untracked files
+   Status: ✓ PASS - Build artifacts correctly ignored
+
+3. Git Check-Ignore Verification
+   Command: git check-ignore target/classes
+   Output: target/classes
+   Status: ✓ PASS - target/ path correctly ignored by .gitignore
+
+4. Built-in Entries
+   Also present:
+   - *.class (line 2)
+   - *.jar, *.war (lines 14-15)
+   - .mvn/timing.properties, .mvn/wrapper/maven-wrapper.jar (lines 35-36)
+   - .idea/ (line 39)
+   - *.iml, *.iws, *.ipr (lines 40-42)
+   - .DS_Store, Thumbs.db (lines 61-62)
+   - application-local.yml, application-local.properties (lines 58-59)
+   - test-output/ (line 71)
+   - .qoder/ (line 75)
+
+SUMMARY: .gitignore fully configured and functional
+- File exists and is committed in initial commit
+- All 8 required entries present
+- Build artifacts (target/) correctly ignored
+- IDE files ignored
+- Environment files ignored
